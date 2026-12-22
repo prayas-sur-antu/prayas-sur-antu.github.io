@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayas Sur Antu | Statistics and Medical Image Analysis</title>
+<meta name="description" content="Prayas Sur Antu, final-year B.Sc. Statistics student at MBSTU, Bangladesh. Research in medical image analysis, survey analysis, spatial and time-series statistics and biostatistics.">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1b1f24;
+    --muted: #5b6470;
+    --rule: #d6dae0;
+    --accent: #0b5e7a;
+    --pub: #0b5e7a;
+    --rev: #6fa8bb;
+    --sub: #c3d9e1;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 19px; line-height: 1.6;
+    font-variant-numeric: oldstyle-nums;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  nav.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--rule);
+  }
+  nav.top .inner {
+    max-width: 52rem; margin: 0 auto; padding: 0 1.5rem; height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  nav.top .brand { font-weight: bold; color: var(--ink); font-size: 19px; white-space: nowrap; }
+  nav.top ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; overflow-x: auto; }
+  nav.top li a { color: var(--muted); font-size: 16px; white-space: nowrap; }
+  nav.top li a:hover { color: var(--accent); text-decoration: none; }
+  html { scroll-padding-top: 64px; }
+  main { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+  header.hero {
+    display: grid; grid-template-columns: 170px 1fr; gap: 36px; align-items: center;
+    padding: 52px 0 40px; border-bottom: 1px solid var(--rule);
+  }
+  .hero img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+  .hero h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.15; }
+  .hero .role { margin: 0 0 14px; color: var(--muted); font-size: 19px; }
+  .hero .about { margin: 0; }
+
+  /* Figure 1: the one bold element */
+  figure.output { margin: 2.2rem 0 0; padding: 0; }
+  .bar { display: flex; height: 2.6rem; width: 100%; }
+  .bar span { display: block; height: 100%; border-right: 2px solid var(--paper); }
+  .bar span:last-child { border-right: 0; }
+  .bar .p { background: var(--pub); flex: 3; }
+  .bar .r { background: var(--rev); flex: 5; }
+  .bar .s { background: var(--sub); flex: 2; }
+  .scale { display: flex; margin-top: .4rem; font-size: 16px; }
+  .scale div { padding-right: .5rem; }
+  .scale b { font-size: 1.7rem; font-weight: normal; line-height: 1; display: block; font-variant-numeric: lining-nums; }
+  .scale .p { flex: 3; } .scale .r { flex: 5; } .scale .s { flex: 2; }
+  figcaption { margin-top: .9rem; font-size: 16px; color: var(--muted); }
+  figcaption b { color: var(--ink); }
+
+  section { padding-top: 3.2rem; }
+  section > h2 {
+    font-size: 1.55rem; font-weight: normal; margin: 0 0 1.2rem;
+    padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.1rem; font-style: italic; font-weight: normal; margin: 2rem 0 .6rem; color: var(--muted); }
+
+  /* Studies read as short entries, not cards */
+  .study { margin: 0 0 1.4rem; }
+  .study h4 { margin: 0; font-size: 1.05rem; }
+  .study p { margin: .15rem 0 0; }
+  .study .methods { font-size: 17px; color: var(--muted); }
+  .study .status { font-size: 17px; margin-top: .2rem; }
+  .dot { display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; vertical-align: .05em; }
+  .dot.p { background: var(--pub); } .dot.r { background: var(--rev); } .dot.s { background: var(--sub); outline: 1px solid var(--rev); outline-offset: -1px; }
+  .dot.n { background: var(--paper); outline: 1px solid var(--muted); outline-offset: -1px; }
+
+  /* Reference list with hanging numbers */
+  ol.refs { margin: 0 0 1rem; padding-left: 2.2rem; font-size: 17.5px; }
+  ol.refs li { margin: 0 0 .7rem; padding-left: .3rem; }
+  ol.refs li::marker { color: var(--muted); }
+  .note { font-size: 16px; color: var(--muted); margin: .4rem 0 0; }
+
+  dl.entries { margin: 0; }
+  dl.entries > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--rule); }
+  dl.entries > div:first-child { border-top: 0; padding-top: 0; }
+  dl.entries dt { color: var(--muted); font-size: 16.5px; padding-top: .15rem; }
+  dl.entries dd { margin: 0; }
+  dl.entries dd strong { display: block; }
+  dl.entries dd .where { color: var(--muted); font-style: italic; }
+  dl.entries dd p { margin: .35rem 0 0; }
+  dl.entries dd ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+  dl.entries dd li { margin: 0 0 .35rem; }
+
+  ul.plain { margin: 0; padding-left: 1.1rem; }
+  ul.plain li { margin: 0 0 .45rem; }
+
+  ul.projects { list-style: none; margin: 0; padding: 0; }
+  ul.projects li { margin: 0 0 .8rem; }
+  ul.projects li a { font-weight: bold; }
+  ul.projects li span { display: block; color: var(--muted); font-size: 17px; }
+
+  /* Contact links, same pill style as the earlier version */
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills a {
+    display: inline-block; padding: 6px 14px; border: 1px solid var(--rule);
+    border-radius: 999px; font-size: 16px; color: var(--ink); background: var(--paper);
+  }
+  .pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 760px) {
+    nav.top .brand { display: none; }
+    nav.top .inner { padding: 0 16px; }
+    nav.top ul { gap: 18px; }
+    header.hero { grid-template-columns: 1fr; text-align: center; gap: 18px; padding-top: 36px; }
+    .hero img { margin: 0 auto; width: 140px; height: 140px; }
+    .hero h1 { font-size: 32px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 17.5px; }
+    .abstract p { text-align: left; }
+    dl.entries > div { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>
+</head>
+<body>
+<nav class="top">
+  <div class="inner">
+    <span class="brand">Prayas Sur Antu</span>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <img src="https://github.com/prayas-sur-antu.png?size=400" alt="Photo of Prayas Sur Antu">
+  <div>
+    <h1>Prayas Sur Antu</h1>
+    <p class="role">Final-year B.Sc. (Honours) Statistics student, Mawlana Bhashani Science and Technology University (MBSTU), Bangladesh</p>
+    <p class="about">My research focuses on medical image analysis, with further work in complex survey analysis, spatial and time-series statistics and biostatistics. I combine statistical modelling and interpretable machine learning, applied to medical images, national health surveys and clinical data, mainly in R and Python.</p>
+  </div>
+</header>
+
+<figure class="output" aria-labelledby="fig1">
+  <div class="bar" role="img" aria-label="10 manuscripts: 3 published, 5 under review, 2 submitted">
+    <span class="p"></span><span class="r"></span><span class="s"></span>
+  </div>
+  <div class="scale" aria-hidden="true">
+    <div class="p"><b>3</b>published</div>
+    <div class="r"><b>5</b>under review</div>
+    <div class="s"><b>2</b>submitted</div>
+  </div>
+  <figcaption id="fig1"><b>Figure 1.</b> Research output as of December 2026: ten manuscripts, of which three are published in peer-reviewed journals.</figcaption>
+</figure>
+
+<section id="research">
+  <h2>Research</h2>
+
+  <h3>Medical image analysis</h3>
+  <div class="study">
+    <h4>Radiomics for breast ultrasound lesion classification</h4>
+    <p>Benign and malignant classification of 927 breast lesions from 816 patients (BUSI-WHU) using 939 handcrafted radiomic features, with physical pixel calibration recovered from the dataset.</p>
+    <p class="methods">Patient-grouped cross-validation, within-fold Boruta, six classifiers, patient-level bootstrap, calibration, out-of-fold SHAP</p>
+    <p class="status"><span class="dot p"></span>Published in <i>Journal of Imaging Informatics in Medicine</i>, 2026. <a href="https://doi.org/10.1007/s10278-026-02295-2" target="_blank" rel="noopener">DOI</a></p>
+  </div>
+  <div class="study">
+    <h4>Survival models for breast cancer recurrence on DCE-MRI</h4>
+    <p>Calibration and predictive uncertainty of survival models on 523 breast DCE-MRI cases, comparing classical, deep and Bayesian approaches, supported by a simulation study.</p>
+    <p class="methods">ComBat harmonisation, Cox and Cox-LASSO, DeepSurv, censoring-unbiased networks, Bayesian horseshoe Cox, Uno's C-index, integrated Brier score</p>
+    <p class="status"><span class="dot r"></span>Under review at <i>Cancer Imaging</i>. <a href="https://doi.org/10.21203/rs.3.rs-11976050/v1" target="_blank" rel="noopener">Preprint</a></p>
+  </div>
+  <div class="study">
+    <h4>Hybrid deep learning for ECG image classification</h4>
+    <p>Detection of cardiovascular conditions from paper-based ECG images with DenseNet121, InceptionV3 and a hybrid model combining both.</p>
+    <p class="methods">Transfer learning, hybrid CNN, McNemar and DeLong tests, Grad-CAM</p>
+    <p class="status"><span class="dot p"></span>Published in <i>BMC Medical Informatics and Decision Making</i>, 2026. <a href="https://doi.org/10.1186/s12911-026-03725-5" target="_blank" rel="noopener">DOI</a></p>
+  </div>
+  <div class="study">
+    <h4>Benchmarking CNNs and Vision Transformers for ECG images</h4>
+    <p>Comparison of ten pretrained architectures with an exhaustive ensemble search, paired statistical testing and Grad-CAM analysis on a held-out test set.</p>
+    <p class="methods">Vision Transformers, ensemble search, Holm and Benjamini-Hochberg correction, bootstrap confidence intervals, Grad-CAM insertion and deletion checks</p>
+    <p class="status"><span class="dot s"></span>Submitted to <i>Biomedical Signal Processing and Control</i></p>
+  </div>
+
+  <h3>National health survey data</h3>
+  <div class="study">
+    <h4>Fairness of machine learning screening for hypertension and diabetes</h4>
+    <p>Whether screening models perform equally across socioeconomic and demographic subgroups of 14,207 Bangladeshi adults in the 2022 BDHS.</p>
+    <p class="methods">Cluster-grouped cross-validation, survey-weighted fairness metrics, cluster bootstrap, pre-, in- and post-processing bias mitigation, SHAP</p>
+    <p class="status"><span class="dot s"></span>Submitted to <i>PLOS Digital Health</i></p>
+  </div>
+  <div class="study">
+    <h4>Predictors of fertility-limiting preferences</h4>
+    <p>Interpretable machine learning analysis of fertility-limiting preferences among 17,245 currently married women in the 2022 BDHS.</p>
+    <p class="methods">Rao–Scott tests, Boruta, nested cluster-grouped cross-validation, calibration, SHAP</p>
+    <p class="status"><span class="dot r"></span>Under review at <i>Reproductive Health</i>. <a href="https://doi.org/10.21203/rs.3.rs-10977003/v1" target="_blank" rel="noopener">Preprint</a></p>
+  </div>
+
+  <h3>Spatiotemporal and geospatial analysis</h3>
+  <div class="study">
+    <h4>Monthly weather forecasting for Bangladesh</h4>
+    <p>Five monthly weather variables at 27 locations from 1981 to 2025: structural breaks in NASA POWER data detected and adjusted, six models benchmarked against climatology and the spatial structure of the forecasts assessed.</p>
+    <p class="methods">Pettitt and Bai–Perron tests, modified Mann–Kendall, SARIMA, exponential smoothing, random forest, XGBoost, Moran's I, kriging</p>
+    <p class="status"><span class="dot r"></span>Under review at <i>PLOS ONE</i></p>
+  </div>
+  <div class="study">
+    <h4>Child stunting across four BDHS rounds</h4>
+    <p>Spatial and socio-demographic factors associated with stunting among under-five children in Bangladesh, 2011 to 2022. I contributed to the analysis, manuscript preparation and revision.</p>
+    <p class="methods">Survey-weighted prevalence, Rao–Scott tests, survey-weighted logistic regression</p>
+    <p class="status"><span class="dot r"></span>Under review at <i>Discover Public Health</i>. <a href="https://doi.org/10.21203/rs.3.rs-11156871/v1" target="_blank" rel="noopener">Preprint</a></p>
+  </div>
+
+  <h3>Clinical survey data on cancer patients</h3>
+  <div class="study">
+    <h4>Outcomes of cancer patients in Bangladesh</h4>
+    <p>Complete statistical analysis for three manuscripts on dietary and nutritional status, performance status and health-related quality of life, based on survey data from tertiary hospitals in Dhaka and Chattogram.</p>
+    <p class="methods">Boruta, ten classifiers, stratified 10-fold cross-validation, SHAP, in R and Python</p>
+    <p class="status"><span class="dot p"></span>One published, <span class="dot r"></span>one under review, <span class="dot n"></span>one in preparation</p>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+
+  <h3>Published</h3>
+  <ol class="refs">
+    <li><b>Antu, P. S.*</b>, Rashid, M. M.-U., &amp; Ali, M. H. (2026). Statistically rigorous and interpretable radiomics for benign–malignant classification on the BUSI-WHU breast ultrasound dataset. <i>Journal of Imaging Informatics in Medicine</i>. <a href="https://doi.org/10.1007/s10278-026-02295-2" target="_blank" rel="noopener">DOI</a></li>
+    <li>Hossain, M., Hossen, S. M., Hossain, S. B., Sarna, S. A., <b>Antu, P. S.</b>, &amp; Ali, M. H. (2026). Detection of cardiovascular conditions using ECG image analysis: an evaluation of DenseNet121, InceptionV3, and a hybrid deep learning model. <i>BMC Medical Informatics and Decision Making</i>. <a href="https://doi.org/10.1186/s12911-026-03725-5" target="_blank" rel="noopener">DOI</a></li>
+    <li>Hossain, S. B., Mubarak, M., Barua, B., Ali, M. H., Sinthia, M. K., <b>Antu, P. S.</b>, &amp; Rashid, M. M.-U. (2026). Socioeconomic, treatment, and sociodemographic predictors of health-related quality of life among cancer patients in Bangladesh. <i>Scientific Reports</i>. <a href="https://doi.org/10.1038/s41598-026-65432-5" target="_blank" rel="noopener">DOI</a></li>
+  </ol>
+
+  <h3>Under review</h3>
+  <ol class="refs">
+    <li><b>Antu, P. S.*</b>, Rashid, M. M.-U., &amp; Ali, M. H. Calibration and predictive uncertainty of survival models for breast cancer recurrence using DCE-MRI radiomics. <i>Cancer Imaging</i>. <a href="https://doi.org/10.21203/rs.3.rs-11976050/v1" target="_blank" rel="noopener">Preprint</a></li>
+    <li>Rashid, M. M.-U., <b>Antu, P. S.*</b>, Athai, U. T., &amp; Ali, M. H. Predictors of fertility-limiting preferences among currently married women in Bangladesh: an interpretable machine learning analysis of the 2022 Demographic and Health Survey. <i>Reproductive Health</i>. <a href="https://doi.org/10.21203/rs.3.rs-10977003/v1" target="_blank" rel="noopener">Preprint</a></li>
+    <li>Islam, R., <b>Antu, P. S.</b>, Koasha, F. A., Ali, M. H., &amp; Mim, F. N. Spatial and socio-demographic factors associated with stunting among under-five children in Bangladesh: evidence from the Bangladesh Demographic and Health Surveys, 2011–2022. <i>Discover Public Health</i>. <a href="https://doi.org/10.21203/rs.3.rs-11156871/v1" target="_blank" rel="noopener">Preprint</a></li>
+    <li><b>Antu, P. S.*</b>, Rashid, M. M.-U., Roni, M. S. H., Sharkar, S., Rahman, S., Sultana, N., &amp; Ali, M. H. Evaluating statistical and machine learning forecasts of monthly weather against climatology using break-adjusted NASA POWER data for Bangladesh. <i>PLOS ONE</i>.</li>
+    <li>Hossain, S. B., Mubarak, M., Sinthia, M. K., <b>Antu, P. S.</b>, Rashid, M. M.-U., &amp; Ali, M. H. Prediction and feature selection of dietary habits, physical activity, and treatment features according to performance status among cancer inpatients in Bangladesh using machine learning analysis. <i>Cancer Informatics</i>.</li>
+  </ol>
+
+  <h3>Submitted</h3>
+  <ol class="refs">
+    <li><b>Antu, P. S.*</b>, Rashid, M. M.-U., Ali, M. H., &amp; Naznin, S. Socioeconomic disparities in machine learning screening for hypertension and diabetes: a fairness evaluation of the 2022 Bangladesh Demographic and Health Survey. <i>PLOS Digital Health</i>.</li>
+    <li><b>Antu, P. S.</b>, Hossain, S. B.*, Rashid, M. M.-U., Mim, F. N., &amp; Ali, M. H. Comparative evaluation of deep learning architectures for ECG image classification with ensemble optimization, statistical testing, and Grad-CAM analysis. <i>Biomedical Signal Processing and Control</i>.</li>
+  </ol>
+  <p class="note">* Corresponding author</p>
+
+  <h3>Conference presentation</h3>
+  <ol class="refs">
+    <li>Rashid, M. M.-U., <b>Antu, P. S.</b>, &amp; Zabir, A. A. Household climate resilience in ephemeral regions of Bangladesh: a multivariate probit analysis of adaptation choices. <i>International Conference on Environmental Science and Resource Management (ICESRM 2025)</i>, MBSTU, Tangail, 29 November 2025.</li>
+  </ol>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <dl class="entries">
+    <div>
+      <dt>Sep 2025 to present</dt>
+      <dd>
+        <strong>University Research Assistant, Department of Statistics, MBSTU</strong>
+        <span class="where">Supervisor: Md. Hazrat Ali, Assistant Professor</span>
+        <ul>
+          <li>Led three studies and contributed to a fourth on breast ultrasound, breast DCE-MRI and ECG image analysis in Python, resulting in two 2026 publications, one manuscript under review and one submitted.</li>
+          <li>Conducted a study on the fairness of machine learning screening for hypertension and diabetes and co-led a study on fertility-limiting preferences, both using BDHS 2022 data in Python.</li>
+          <li>Carried out a weather forecasting study at 27 locations across Bangladesh in R, and contributed to a study on child stunting across four BDHS rounds.</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Sep 2025 to present</dt>
+      <dd>
+        <strong>University Research Assistant, Department of Public Health, USTC</strong>
+        <span class="where">Supervisor: Syed Billal Hossain, Assistant Professor</span>
+        <ul>
+          <li>Conducted the complete statistical analysis for three manuscripts on cancer patient outcomes in Bangladesh.</li>
+          <li>Built and evaluated machine learning pipelines in R and Python with Boruta feature selection, stratified 10-fold cross-validation across ten classifiers and SHAP-based interpretation.</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Aug 2026 to present</dt>
+      <dd>
+        <strong>Campus Ambassador, <a href="https://www.datasolution360.com/" target="_blank" rel="noopener">Data Solution-360</a></strong>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education and awards</h2>
+  <dl class="entries">
+    <div>
+      <dt>Jan 2023 to present</dt>
+      <dd>
+        <strong>B.Sc. (Honours) in Statistics, MBSTU</strong>
+        <span class="where">CGPA 3.60/4.00 after 7 of 8 semesters</span>
+        <p><i>Project:</i> Radiomics and Deep Learning for Lesion Classification, Segmentation and Interpretation on Clinical MRI of Cancer Patients in Bangladesh (ongoing). Supervisor: Dr. Shayla Naznin, Associate Professor.</p>
+        <p><i>Relevant coursework:</i> Linear Algebra, Calculus, Advanced Calculus, Real Analysis and Complex Variable, Differential Equations, Numerical Analysis, Operations Research, Probability Distributions, Stochastic Process, Regression Analysis, Multivariate Analysis, Decision Theory and Bayesian Inference, Time Series Analysis</p>
+      </dd>
+    </div>
+    <div>
+      <dt>2019 to 2022</dt>
+      <dd>
+        <strong>Higher Secondary Certificate, Lakshmipur Govt. College</strong>
+        <span class="where">GPA 5.00 out of 5.00</span>
+      </dd>
+    </div>
+    <div>
+      <dt>27 Oct 2026</dt>
+      <dd>
+        <strong>Research Excellence Award, MBSTU</strong>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section id="skills">
+  <h2>Skills and certifications</h2>
+  <dl class="entries">
+    <div>
+      <dt>Programming</dt>
+      <dd>Python, R, SQL, C</dd>
+    </div>
+    <div>
+      <dt>Tools</dt>
+      <dd>SPSS, STATA, RStudio, Jupyter Notebook, Microsoft Excel, GitHub</dd>
+    </div>
+    <div>
+      <dt>Languages</dt>
+      <dd>Bengali (native), English (C1 listening and reading, B2 writing and speaking), Hindi</dd>
+    </div>
+    <div>
+      <dt>Certifications</dt>
+      <dd>
+        <ul class="plain">
+          <li><a href="https://www.datacamp.com/certificate/DS0024431031342" target="_blank" rel="noopener">Data Scientist Certification</a>, DataCamp, Apr 2026</li>
+          <li><a href="https://app.dataquest.io/view_cert/FXPAAV0O4QCS0F6APCG4" target="_blank" rel="noopener">Deep Learning in TensorFlow</a>, Dataquest, Oct 2026</li>
+          <li><a href="https://app.dataquest.io/view_cert/4Q6HPWXZWZXBCEE6NNT9" target="_blank" rel="noopener">Machine Learning in Python Program</a>, Dataquest, May 2026</li>
+          <li><a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/ed0f255ab7a06d8813406e1d0938262a7d355a55" target="_blank" rel="noopener">Data Analyst in R</a>, DataCamp, Nov 2025</li>
+          <li><a href="https://codebasics.io/certificate/CB-50-400253" target="_blank" rel="noopener">SQL Beginner to Advanced for Data Professionals</a>, Codebasics, Sep 2025</li>
+        </ul>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section id="projects">
+  <h2>Practice projects</h2>
+  <p>Projects from guided courses and a certification exam, documented on GitHub to build practical skills alongside my research.</p>
+
+  <h3>Python and machine learning</h3>
+  <ul class="projects">
+    <li><a href="https://github.com/prayas-sur-antu/TastyBytes-Recipe-Traffic-Prediction" target="_blank" rel="noopener">Recipe traffic prediction</a><span>Logistic regression reached 84.8% precision on high-traffic recipes, above the 80% business target.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Credit-Card-Customer-Segmentation" target="_blank" rel="noopener">Credit card customer segmentation</a><span>K-means segmentation of 10,127 customers into six profiled groups.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Heart-Disease-Prediction-KNN" target="_blank" rel="noopener">Heart disease prediction</a><span>A tuned K-nearest neighbours model on 918 patients, about 87% test accuracy.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/SP-500-Direction-Prediction" target="_blank" rel="noopener">S&amp;P 500 direction prediction</a><span>Random forest evaluated with a time-series backtest.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/EPL-Match-Prediction" target="_blank" rel="noopener">Premier League match prediction</a><span>Web scraping to a random forest with rolling-form features; precision rose from about 0.47 to 0.63.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Dog-Breed-CNN-Classifier" target="_blank" rel="noopener">Dog breed image classification</a><span>A CNN in TensorFlow where data augmentation raised validation accuracy from about 29% to 44%.</span></li>
+  </ul>
+
+  <h3>R and statistics</h3>
+  <ul class="projects">
+    <li><a href="https://github.com/prayas-sur-antu/NYC-Condo-Price-Regression" target="_blank" rel="noopener">NYC condominium sale price regression</a><span>Removing disguised multi-unit sales raised R&sup2; from 0.32 to 0.62.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Fandango-Ratings-Comparison" target="_blank" rel="noopener">Fandango ratings comparison</a><span>Movie rating distributions before and after a 2015 FiveThirtyEight article.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Jeopardy-hypothesis-testing" target="_blank" rel="noopener">Jeopardy hypothesis testing</a><span>Chi-squared tests on question topics and values.</span></li>
+    <li><a href="https://github.com/prayas-sur-antu/Best-markets-to-advertise" target="_blank" rel="noopener">Best markets to advertise in</a><span>Survey data from about 18,000 new coders, with careful outlier handling.</span></li>
+  </ul>
+
+  <h3>SQL</h3>
+  <ul class="projects">
+    <li><a href="https://github.com/prayas-sur-antu/model-store-sql-analysis" target="_blank" rel="noopener">Model store sales analysis</a><span>Restocking priorities, customer value and lifetime value from an eight-table SQLite database.</span></li>
+  </ul>
+</section>
+
+<section id="contact" class="correspondence">
+  <h2>Contact</h2>
+  <div class="pills">
+    <a href="mailto:prayassurantu@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/prayas-sur-antu" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=wiUUqb4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://orcid.org/0009-0008-5254-5594" target="_blank" rel="noopener">ORCID</a>
+    <a href="https://www.researchgate.net/profile/Prayas-Sur-Antu" target="_blank" rel="noopener">ResearchGate</a>
+    <a href="https://github.com/prayas-sur-antu" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
